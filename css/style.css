@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Global
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --color-primary: #6d28d9;
+  --color-primary-hover: #5b21b6;
+  --color-primary-light: #ede9fe;
+
+  /* Surface */
+  --color-background: #f8f7fc;
+  --color-surface: #ffffff;
+  --color-border: #ddd6fe;
+
+  /* Text */
+  --color-text: #1f2937;
+  --color-text-secondary: #6b7280;
+
+  /* Feedback */
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #f59e0b;
+
+  /* Radius */
+  --border-radius: 1rem;
+
+  /* Shadow */
+  --shadow-card: 0 10px 25px rgb(109 40 217 / 10%);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Bootstrap Overrides
+   ========================================================================== */
+
+.card {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.shadow {
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* Links */
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+}
+
+/* Buttons */
+
+.btn-primary {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+}
+
+.btn-primary:focus {
+  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 25%);
+}
+
+/* Forms */
+
+.form-control {
+  border-color: var(--color-border);
+}
+
+.form-control:focus {
+  border-color: var(--color-primary);
+
+  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 15%);
+}
+
+/* ==========================================================================
+   Login
+   ========================================================================== */
+
+.login-card {
+  border-radius: var(--border-radius);
+}
+
+.login-title {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.login-subtitle {
+  color: var(--color-text-secondary);
+}
+
+.login-footer a {
+  font-weight: 500;
+}
+
+#login-button {
+  padding-block: 0.75rem;
+}
