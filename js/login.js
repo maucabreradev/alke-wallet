@@ -1,22 +1,8 @@
 /**
  * ============================================================================
- * Authentication Configuration
+ * Selectors
  * ============================================================================
  */
-
-const AUTH_CONFIG = {
-  demoUser: {
-    email: 'admin@alkewallet.com',
-    password: '123456',
-  },
-
-  storageKey: 'alke-wallet-session',
-};
-
-const ROUTES = {
-  login: '../pages/login.html',
-  menu: '../pages/menu.html',
-};
 
 const SELECTORS = {
   form: '#login-form',
@@ -34,7 +20,7 @@ const SELECTORS = {
  */
 
 /**
- * Obtiene los datos del formulario.
+ * Gets the form data from the login form
  *
  * @returns {{ email: string, password: string }}
  */
@@ -46,81 +32,13 @@ function getFormData() {
 }
 
 /**
- * Valida las credenciales del usuario.
- *
- * @param {string} email
- * @param {string} password
- * @returns {boolean}
- */
-function validateCredentials(email, password) {
-  return email === AUTH_CONFIG.demoUser.email && password === AUTH_CONFIG.demoUser.password;
-}
-
-/**
- * Elimina cualquier alerta existente.
- */
-function clearError() {
-  $(`${SELECTORS.form} .alert`).remove();
-}
-
-/**
- * Muestra un mensaje de error.
- *
- * @param {string} message
- */
-function showError(message) {
-  clearError();
-
-  const $alert = $('<div>', {
-    class: 'alert alert-danger mt-3',
-    role: 'alert',
-    text: message,
-  });
-
-  $(SELECTORS.form).prepend($alert);
-}
-
-/**
- * Guarda la sesión del usuario.
- *
- * @param {string} email
- */
-function saveSession(email) {
-  const session = {
-    email,
-    isAuthenticated: true,
-    loginDate: new Date().toISOString(),
-  };
-
-  localStorage.setItem(AUTH_CONFIG.storageKey, JSON.stringify(session));
-}
-
-/**
- * Comprueba si existe una sesión activa.
- */
-function checkSession() {
-  const session = JSON.parse(localStorage.getItem(AUTH_CONFIG.storageKey));
-
-  if (session?.isAuthenticated) {
-    redirectToMenu();
-  }
-}
-
-/**
- * Redirige al usuario al menú principal.
- */
-function redirectToMenu() {
-  window.location.href = ROUTES.menu;
-}
-
-/**
  * ============================================================================
  * Login Flow
  * ============================================================================
  */
 
 /**
- * Muestra el modal con las credenciales de demostración.
+ * Display the forgot password modal
  *
  * @param {PointerEvent} event
  */
@@ -133,27 +51,28 @@ function handleForgotPassword(event) {
 }
 
 /**
- * Gestiona el envío del formulario de login.
+ * Handles the login form submission
  *
  * @param {SubmitEvent} event
  */
 function handleLogin(event) {
   event.preventDefault();
 
-  clearError();
-
   const { email, password } = getFormData();
 
-  if (!validateCredentials(email, password)) {
-    showError('Correo electrónico o contraseña incorrectos.');
+  const user = validateCredentials(email, password);
+
+  if (!user) {
+    showAlert(SELECTORS.form, 'Correo electrónico o contraseña incorrectos.');
+
     return;
   }
 
-  saveSession(email);
+  saveSession(user);
 
   $(SELECTORS.form).trigger('reset');
 
-  redirectToMenu();
+  navigateTo(ROUTES.menu);
 }
 
 /**
@@ -163,7 +82,9 @@ function handleLogin(event) {
  */
 
 $(function () {
-  checkSession();
+  if (isAuthenticated()) {
+    navigateTo(ROUTES.menu);
+  }
 
   $(SELECTORS.form).on('submit', handleLogin);
 

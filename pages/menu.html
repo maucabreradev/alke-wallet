@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Alke Wallet - Tu billetera digital segura y confiable" />
+    <meta name="keywords" content="Alke Wallet, billetera digital, seguridad, criptomonedas" />
+    <meta name="author" content="Mauricio Cabrera - hello@maucabrera.dev" />
+    <title>Menú - Alke Wallet</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <section class="row justify-content-center">
+        <article
+          class="menu-card card shadow border-0 p-4 col-12 col-sm-10 col-md-8 col-lg-7 col-xl-6"
+        >
+          <header class="menu-header d-flex justify-content-between align-items-center mb-4">
+            <h1 class="login-title">
+              <a href="menu.html" class="text-decoration-none">Alke Wallet</a>
+            </h1>
+
+            <nav aria-label="Acciones de usuario">
+              <button type="button" class="btn btn-outline-primary" id="logout-button">
+                Cerrar sesión
+              </button>
+            </nav>
+          </header>
+
+          <section class="welcome-section mb-4" aria-labelledby="welcome-title">
+            <h2 id="welcome-title" class="h5">Bienvenido</h2>
+
+            <span id="user-name" class="fs-4 fw-semibold d-block mt-2"></span>
+          </section>
+
+          <section class="balance-section text-center mb-5" aria-labelledby="balance-title">
+            <h2 id="balance-title" class="h5">Saldo disponible</h2>
+
+            <output id="account-balance" class="display-5 fw-bold d-block mt-2">$0</output>
+          </section>
+
+          <nav class="menu-actions d-grid gap-3" aria-label="Acciones principales">
+            <button type="button" class="menu-action btn btn-primary" id="deposit-button">
+              Depositar
+            </button>
+
+            <button type="button" class="menu-action btn btn-primary" id="send-money-button">
+              Transferir
+            </button>
+
+            <button type="button" class="menu-action btn btn-primary" id="transactions-button">
+              Movimientos
+            </button>
+          </nav>
+        </article>
+      </section>
+    </main>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="../js/common.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/menu.js"></script>
+  </body>
+</html>

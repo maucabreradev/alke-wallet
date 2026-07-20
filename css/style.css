@@ -57,6 +57,7 @@ body {
 a {
   color: var(--color-primary);
   text-decoration: none;
+  transition: color 0.2s ease-in-out;
 }
 
 a:hover {
@@ -80,6 +81,23 @@ a:hover {
 
 .btn-primary:focus {
   box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 25%);
+}
+
+.btn-outline-primary {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+}
+
+.btn-outline-primary:focus {
+  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 25%);
+  color: var(--color-surface);
 }
 
 /* Forms */
@@ -117,4 +135,65 @@ a:hover {
 
 #login-button {
   padding-block: 0.75rem;
+}
+
+/* ==========================================================================
+   Menu
+   ========================================================================== */
+
+.menu-card {
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-surface);
+}
+
+.menu-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.menu-header h1 {
+  margin: 0;
+}
+
+.menu-header a {
+  color: var(--color-primary);
+}
+
+.menu-header a:hover {
+  color: var(--color-primary-hover);
+}
+
+.welcome-section {
+  text-align: center;
+}
+
+#welcome-title {
+  color: var(--color-text-secondary);
+}
+
+#user-name {
+  color: var(--color-text);
+}
+
+.balance-section {
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  background-color: var(--color-primary-light);
+}
+
+#balance-title {
+  color: var(--color-text-secondary);
+}
+
+#account-balance {
+  color: var(--color-primary);
+}
+
+.menu-actions .btn {
+  padding-block: 0.9rem;
+}
+
+#logout-button {
+  min-width: 9rem;
 }
