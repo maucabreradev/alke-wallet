@@ -197,3 +197,38 @@ a:hover {
 #logout-button {
   min-width: 9rem;
 }
+
+/* ==========================================================================
+   Deposit
+   ========================================================================== */
+.deposit-card {
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
+}
+
+.deposit-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+.deposit-header a {
+  color: var(--color-primary);
+}
+
+.deposit-header a:hover {
+  color: var(--color-primary-hover);
+}
+
+.deposit-description p {
+  color: var(--color-text-secondary);
+}
+
+#deposit-amount {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#deposit-button {
+  padding-block: 0.75rem;
+}

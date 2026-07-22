@@ -21,11 +21,11 @@ const DEMO_USER = {
  */
 
 /**
- * Validates the provided credentials against the demo user
+ * Validates the provided credentials against the demo user.
  *
  * @param {string} email
  * @param {string} password
- * @returns {boolean}
+ * @returns {object|null}
  */
 function validateCredentials(email, password) {
   if (email === DEMO_USER.email && password === DEMO_USER.password) {
@@ -42,7 +42,7 @@ function validateCredentials(email, password) {
  */
 
 /**
- * Saves the user session in localStorage
+ * Saves the authenticated user session.
  *
  * @param {object} user
  */
@@ -59,7 +59,40 @@ function saveSession(user) {
 }
 
 /**
- * Obtains the current user session from localStorage
+ * Updates the current user session.
+ *
+ * @param {object} session
+ */
+function updateSession(session) {
+  localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(session));
+}
+
+/**
+ * Changes the authenticated user's balance.
+ *
+ * Positive amount = deposit.
+ * Negative amount = transfer.
+ *
+ * @param {number} amount
+ */
+function changeBalance(amount) {
+  if (typeof amount !== 'number' || Number.isNaN(amount)) {
+    return;
+  }
+
+  const session = getSession();
+
+  if (!session) {
+    return;
+  }
+
+  session.balance += amount;
+
+  updateSession(session);
+}
+
+/**
+ * Obtains the current user session from localStorage.
  *
  * @returns {object|null}
  */
@@ -70,14 +103,14 @@ function getSession() {
 }
 
 /**
- * Clears the current user session from localStorage
+ * Clears the current user session.
  */
 function clearSession() {
   localStorage.removeItem(STORAGE_KEYS.session);
 }
 
 /**
- * Verify if the user is authenticated
+ * Checks whether the user is authenticated.
  *
  * @returns {boolean}
  */
@@ -88,10 +121,7 @@ function isAuthenticated() {
 }
 
 /**
- * Protects a route by checking if the user is authenticated
- *
- * If the user is not authenticated,
- * they will be automatically redirected to the login page
+ * Protects private routes.
  */
 function requireAuth() {
   if (!isAuthenticated()) {
@@ -106,9 +136,10 @@ function requireAuth() {
  */
 
 /**
- * Logs out the current user by clearing the session and redirecting to the login page
+ * Logs out the current user.
  */
 function logout() {
   clearSession();
+
   navigateTo(ROUTES.login);
 }
