@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Alke Wallet - Tu billetera digital segura y confiable" />
+    <meta name="keywords" content="Alke Wallet, billetera digital, seguridad, criptomonedas" />
+    <meta name="author" content="Mauricio Cabrera - hello@maucabrera.dev" />
+    <title>Transferir dinero - Alke Wallet</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body>
+    <main id="sendmoney-page" class="container">
+      <section class="row justify-content-center">
+        <article
+          class="sendmoney-card card shadow border-0 p-4 col-12 col-sm-10 col-md-8 col-lg-7 col-xl-6"
+        >
+          <header class="sendmoney-header d-flex justify-content-between align-items-center mb-4">
+            <button type="button" class="btn btn-outline-primary" id="back-button">← Menú</button>
+
+            <h1 class="login-title mb-0">
+              <a href="menu.html" class="text-decoration-none"> Alke Wallet </a>
+            </h1>
+          </header>
+
+          <section class="sendmoney-description text-center mb-5" aria-labelledby="sendmoney-title">
+            <h2 id="sendmoney-title" class="h4">Transferir dinero</h2>
+
+            <p class="text-secondary mb-0">Selecciona un destinatario o crea uno nuevo.</p>
+          </section>
+
+          <section class="contacts-section mb-5" aria-labelledby="contacts-title">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 id="contacts-title" class="h5 mb-0">Contactos</h3>
+
+              <span id="contacts-count" class="badge text-bg-primary rounded-pill"> 0 </span>
+            </div>
+
+            <div
+              id="contacts-list"
+              class="list-group"
+              role="radiogroup"
+              aria-label="Lista de contactos"
+            >
+              <!-- Los contactos se renderizan dinámicamente -->
+            </div>
+          </section>
+
+          <section class="new-contact-section mb-5" aria-labelledby="new-contact-title">
+            <h3 id="new-contact-title" class="h5 mb-3">Nuevo contacto</h3>
+
+            <form id="new-contact-form" action="#" method="post">
+              <div class="mb-3">
+                <label class="form-label" for="contact-name"> Nombre </label>
+
+                <input
+                  class="form-control"
+                  type="text"
+                  id="contact-name"
+                  name="contact-name"
+                  placeholder="Juan Pérez"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label" for="contact-email"> Correo electrónico </label>
+
+                <input
+                  class="form-control"
+                  type="email"
+                  id="contact-email"
+                  name="contact-email"
+                  placeholder="juan@email.cl"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-outline-primary w-100" id="add-contact-button">
+                Agregar contacto
+              </button>
+            </form>
+          </section>
+
+          <section class="transfer-section" aria-labelledby="transfer-title">
+            <h3 id="transfer-title" class="h5 mb-3">Transferencia</h3>
+
+            <form id="sendmoney-form" action="#" method="post">
+              <div class="mb-4">
+                <label class="form-label" for="sendmoney-amount"> Monto </label>
+
+                <input
+                  class="form-control"
+                  type="number"
+                  id="sendmoney-amount"
+                  name="sendmoney-amount"
+                  min="1"
+                  step="1"
+                  placeholder="$10000"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn btn-primary w-100" id="sendmoney-button">
+                Transferir dinero
+              </button>
+            </form>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+    <script src="../js/auth.js"></script>
+    <script src="../js/common.js"></script>
+    <script src="../js/contacts.js"></script>
+    <script src="../js/sendmoney.js"></script>
+  </body>
+</html>

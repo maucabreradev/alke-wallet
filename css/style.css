@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Global
+   GLOBAL
    ========================================================================== */
 
 :root {
@@ -30,7 +30,7 @@
 }
 
 /* ==========================================================================
-   Base
+   BASE
    ========================================================================== */
 
 body {
@@ -40,32 +40,8 @@ body {
 }
 
 /* ==========================================================================
-   Bootstrap Overrides
+   BOOTSTRAP CUSTOMIZATION
    ========================================================================== */
-
-.card {
-  background-color: var(--color-surface);
-  border-color: var(--color-border);
-}
-
-.shadow {
-  box-shadow: var(--shadow-card) !important;
-}
-
-/* Links */
-
-a {
-  color: var(--color-primary);
-  text-decoration: none;
-  transition: color 0.2s ease-in-out;
-}
-
-a:hover {
-  color: var(--color-primary-hover);
-  text-decoration: underline;
-}
-
-/* Buttons */
 
 .btn-primary {
   background-color: var(--color-primary);
@@ -77,30 +53,22 @@ a:hover {
 .btn-primary:active {
   background-color: var(--color-primary-hover) !important;
   border-color: var(--color-primary-hover) !important;
-}
-
-.btn-primary:focus {
-  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 25%);
+  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 20%);
 }
 
 .btn-outline-primary {
-  border-color: var(--color-primary);
   color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .btn-outline-primary:hover,
 .btn-outline-primary:focus,
 .btn-outline-primary:active {
-  background-color: var(--color-primary-hover) !important;
-  border-color: var(--color-primary-hover) !important;
-}
-
-.btn-outline-primary:focus {
-  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 25%);
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
   color: var(--color-surface);
+  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 20%);
 }
-
-/* Forms */
 
 .form-control {
   border-color: var(--color-border);
@@ -108,29 +76,44 @@ a:hover {
 
 .form-control:focus {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 20%);
+}
 
-  box-shadow: 0 0 0 0.25rem rgb(109 40 217 / 15%);
+a {
+  color: var(--color-primary);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
 }
 
 /* ==========================================================================
-   Login
+   SHARED COMPONENTS
    ========================================================================== */
 
-.login-card {
+.card {
   border-radius: var(--border-radius);
+  box-shadow: var(--shadow-card);
 }
 
 .login-title {
   font-weight: 700;
-  color: var(--color-text);
 }
 
 .login-subtitle {
   color: var(--color-text-secondary);
 }
 
+/* ==========================================================================
+   LOGIN
+   ========================================================================== */
+
 .login-footer a {
-  font-weight: 500;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
 }
 
 #login-button {
@@ -138,22 +121,12 @@ a:hover {
 }
 
 /* ==========================================================================
-   Menu
+   MENU
    ========================================================================== */
 
-.menu-card {
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-card);
-  background-color: var(--color-surface);
-}
-
 .menu-header {
-  padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
-}
-
-.menu-header h1 {
-  margin: 0;
+  padding-bottom: 1rem;
 }
 
 .menu-header a {
@@ -164,71 +137,101 @@ a:hover {
   color: var(--color-primary-hover);
 }
 
-.welcome-section {
-  text-align: center;
-}
-
-#welcome-title {
-  color: var(--color-text-secondary);
-}
-
-#user-name {
-  color: var(--color-text);
-}
-
 .balance-section {
-  padding: 2rem;
-  border-radius: var(--border-radius);
   background-color: var(--color-primary-light);
-}
-
-#balance-title {
-  color: var(--color-text-secondary);
+  border-radius: var(--border-radius);
+  padding: 2rem;
 }
 
 #account-balance {
   color: var(--color-primary);
 }
 
-.menu-actions .btn {
-  padding-block: 0.9rem;
-}
-
-#logout-button {
-  min-width: 9rem;
+.menu-action {
+  padding-block: 0.75rem;
 }
 
 /* ==========================================================================
-   Deposit
+   DEPOSIT & SEND MONEY
    ========================================================================== */
-.deposit-card {
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-card);
-}
 
-.deposit-header {
+.deposit-header,
+.sendmoney-header {
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 1rem;
 }
 
-.deposit-header a {
+.deposit-header a,
+.sendmoney-header a {
   color: var(--color-primary);
 }
 
-.deposit-header a:hover {
+.deposit-header a:hover,
+.sendmoney-header a:hover {
   color: var(--color-primary-hover);
 }
 
-.deposit-description p {
+.deposit-description p,
+.sendmoney-description p {
   color: var(--color-text-secondary);
 }
 
-#deposit-amount {
+#deposit-amount,
+#sendmoney-amount {
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
-#deposit-button {
+#deposit-button,
+#sendmoney-button {
+  padding-block: 0.75rem;
+}
+
+/* ==========================================================================
+   CONTACTS
+   ========================================================================== */
+
+.contacts-section .list-group {
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+
+.contacts-section .list-group-item {
+  border-color: var(--color-border);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.contacts-section .list-group-item:hover {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.contacts-section .form-check-input {
+  cursor: pointer;
+}
+
+.contacts-section .form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.contacts-section strong {
+  color: var(--color-text);
+}
+
+.contacts-section small {
+  color: var(--color-text-secondary);
+}
+
+.new-contact-section {
+  padding-top: 0.5rem;
+}
+
+#add-contact-button {
   padding-block: 0.75rem;
 }
