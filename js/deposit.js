@@ -70,6 +70,8 @@ function handleDeposit(event) {
 
   changeBalance(amount);
 
+  saveTransaction('deposit', amount);
+
   showAlert(SELECTORS.form, 'Depósito realizado correctamente.', 'success', 1000);
 
   $(SELECTORS.form).trigger('reset');

@@ -42,7 +42,7 @@ const CONTACTS_SELECTORS = {
  */
 
 /**
- * Obtiene todos los contactos.
+ * Gets all contacts.
  *
  * @returns {Array}
  */
@@ -51,7 +51,7 @@ function getContacts() {
 }
 
 /**
- * Guarda la lista de contactos.
+ * Saves the contacts list.
  *
  * @param {Array} contacts
  */
@@ -60,7 +60,7 @@ function saveContacts(contacts) {
 }
 
 /**
- * Inicializa los contactos por defecto.
+ * Initializes default contacts.
  */
 function initializeContacts() {
   if (localStorage.getItem(CONTACTS_CONFIG.storageKey)) {
@@ -71,7 +71,7 @@ function initializeContacts() {
 }
 
 /**
- * Genera un identificador incremental.
+ * Generates an incremental id.
  *
  * @returns {number}
  */
@@ -92,7 +92,7 @@ function generateId() {
  */
 
 /**
- * Agrega un nuevo contacto.
+ * Adds a new contact.
  *
  * @param {string} name
  * @param {string} email
@@ -118,7 +118,7 @@ function addContact(name, email) {
 }
 
 /**
- * Elimina un contacto.
+ * Deletes a contact.
  *
  * @param {number} id
  */
@@ -131,7 +131,7 @@ function removeContact(id) {
 }
 
 /**
- * Obtiene el contacto seleccionado.
+ * Gets the selected contact.
  *
  * @returns {Object|null}
  */
@@ -152,14 +152,14 @@ function getSelectedContact() {
  */
 
 /**
- * Actualiza el contador de contactos.
+ * Updates the contacts count badge.
  */
 function updateContactsCount() {
   $(CONTACTS_SELECTORS.count).text(getContacts().length);
 }
 
 /**
- * Renderiza la lista de contactos.
+ * Renders the contacts list.
  */
 function renderContacts() {
   const contacts = getContacts();
@@ -204,7 +204,7 @@ function renderContacts() {
  */
 
 /**
- * Gestiona la creación de un nuevo contacto.
+ * Handles the creation of a new contact.
  *
  * @param {SubmitEvent} event
  */

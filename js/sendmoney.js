@@ -86,7 +86,17 @@ function handleTransfer(event) {
     return;
   }
 
+  const contact = getSelectedContact();
+
+  if (!contact) {
+    showAlert(SELECTORS.form, 'Selecciona un contacto de destino.', 'warning');
+
+    return;
+  }
+
   changeBalance(-amount);
+
+  saveTransaction('transfer', amount, contact);
 
   showAlert(SELECTORS.form, 'Transferencia realizada correctamente.', 'success', 1000);
 

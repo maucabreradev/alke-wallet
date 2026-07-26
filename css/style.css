@@ -235,3 +235,48 @@ a:hover {
 #add-contact-button {
   padding-block: 0.75rem;
 }
+
+/* ==========================================================================
+   TRANSACTIONS
+   ========================================================================== */
+
+.transactions-header {
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+.transactions-header a {
+  color: var(--color-primary);
+}
+
+.transactions-header a:hover {
+  color: var(--color-primary-hover);
+}
+
+.transactions-description p {
+  color: var(--color-text-secondary);
+}
+
+.transaction-type-deposit {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.transaction-type-transfer {
+  background-color: #fce7f3;
+  color: #831843;
+}
+
+.transaction-amount-deposit {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.transaction-amount-transfer {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+#transactions-table td {
+  vertical-align: middle;
+}

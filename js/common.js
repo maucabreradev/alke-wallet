@@ -20,6 +20,7 @@ const ROUTES = {
  */
 const STORAGE_KEYS = {
   session: 'alke-wallet-session',
+  transactions: 'alke-wallet-transactions',
 };
 
 /**
@@ -55,6 +56,42 @@ function formatCurrency(amount) {
     currency: 'CLP',
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+/**
+ * ============================================================================
+ * Transactions
+ * ============================================================================
+ */
+
+/**
+ * Gets all transactions from localStorage.
+ *
+ * @returns {Array}
+ */
+function getTransactions() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEYS.transactions)) ?? [];
+}
+
+/**
+ * Saves a transaction to the localStorage history.
+ *
+ * @param {'deposit'|'transfer'} type
+ * @param {number} amount
+ * @param {object|null} [contact=null]
+ */
+function saveTransaction(type, amount, contact = null) {
+  const transactions = getTransactions();
+
+  transactions.push({
+    id: Date.now(),
+    type,
+    amount,
+    contact,
+    date: new Date().toISOString(),
+  });
+
+  localStorage.setItem(STORAGE_KEYS.transactions, JSON.stringify(transactions));
 }
 
 /**
